@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Mute Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="icon">🔇</div>
+      <h1>Ad Mute</h1>
+    </div>
+    
+    <div class="status-section">
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Checking...</span>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <div class="toggle-section">
+        <label class="toggle-label">
+          <span>Enable Ad Detection</span>
+          <div class="toggle-wrapper">
+            <input type="checkbox" id="enableToggle" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+      
+      <div class="setting-group">
+        <label for="sensitivity">Detection Sensitivity</label>
+        <select id="sensitivity">
+          <option value="low">Low - Fewer false positives</option>
+          <option value="medium" selected>Medium - Balanced</option>
+          <option value="high">High - Catch more ads</option>
+        </select>
+      </div>
+      
+      <div class="toggle-section">
+        <label class="toggle-label">
+          <span>Show Notifications</span>
+          <div class="toggle-wrapper">
+            <input type="checkbox" id="notificationToggle" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+      
+      <div class="toggle-section">
+        <label class="toggle-label">
+          <span>Auto-Skip Ads ⏭️</span>
+          <div class="toggle-wrapper">
+            <input type="checkbox" id="autoSkipToggle" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+
+    </div>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="adsBlocked">0</div>
+        <div class="stat-label">Ads Muted Today</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="adsSkipped">0</div>
+        <div class="stat-label">Ads Skipped</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="timeSaved">0s</div>
+        <div class="stat-label">Time Saved</div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3>Supported Sites</h3>
+      <div class="site-tags">
+        <span class="site-tag">YouTube</span>
+        <span class="site-tag">Twitch</span>
+        <span class="site-tag">Hulu</span>
+        <span class="site-tag">Most video sites</span>
+      </div>
+    </div>
+    
+    <div class="debug-section">
+      <h3>🔧 Debug Panel</h3>
+      <button id="showDebugInfo" class="btn-debug">Show Debug Info</button>
+      <button id="testMute" class="btn-debug">Test Mute/Unmute</button>
+      <button id="testSkip" class="btn-debug">Test Skip Button</button>
+      <button id="scanAdDom" class="btn-debug" style="background:#c0392b;color:white;font-weight:bold;">🔍 Scan Ad DOM (use during ad!)</button>
+      <div id="debugOutput" class="debug-output"></div>
+    </div>
+    
+    <div class="footer">
+      <button id="resetStats" class="btn-secondary">Reset Stats</button>
+      <a href="#" id="helpLink">Help & FAQ</a>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
